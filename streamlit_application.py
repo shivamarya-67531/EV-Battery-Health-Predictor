@@ -193,8 +193,8 @@ with left_col:
     fig_gauge.update_layout(
         paper_bgcolor="#08111F",
         font={"color": "white"},
-        height=300,
-        margin=dict(l=20, r=20, t=40, b=10)
+        height=350,
+        margin=dict(l=20, r=20, t=40, b=20) # b =
     )
     st.plotly_chart(
         fig_gauge,
