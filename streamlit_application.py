@@ -327,6 +327,7 @@ with tab1:
     ax.xaxis.label.set_color("white")
     ax.yaxis.label.set_color("white")
     ax.title.set_color("white")
+    ax.xaxis.label("Cycle Count")
 
     ax.legend()
     ax.grid(alpha=0.2)
