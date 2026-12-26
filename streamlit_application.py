@@ -16,10 +16,10 @@ from tensorflow.keras.models import load_model
 st.set_page_config(page_title="EV Battery Health Predictor", layout="wide")
 
 st.title("⚡ EV Li-ion BATTERY INTELLIGENCE")
-st.subheader("AI-Powered Battery Health Monitoring & Prediction")
+st.subheader("AI-Powered Li-ion Battery Health Monitoring & Prediction")
 st.write(
     "An intelligent analytics platform for predicting "
-    "EV battery State of Health (SoH), Remaining Useful Life (RUL), "
+    "EV Li-ion battery State of Health (SoH), Remaining Useful Life (RUL), "
     "and battery degradation using Machine Learning and Deep Learning."
 )
 st.info(
