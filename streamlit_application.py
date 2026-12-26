@@ -158,19 +158,15 @@ elif pred_soh >= eol_thresh - 10:
 else:
     status = "Critical"
 
-# ==========================================
-# BATTERY HEALTH DASHBOARD
-# ==========================================
 
+# BATTERY HEALTH DASHBOARD
 st.subheader("🔋 Battery Health Overview")
 
 # Two-column layout: 40% Gauge | 60% KPIs
 left_col, right_col = st.columns([2, 3])
 
-# ==========================================
-# LEFT SIDE - BATTERY HEALTH GAUGE
-# ==========================================
 
+# LEFT SIDE - BATTERY HEALTH GAUGE
 with left_col:
     st.markdown("### Battery State of Health")
     fig_gauge = go.Figure(
@@ -197,7 +193,7 @@ with left_col:
     fig_gauge.update_layout(
         paper_bgcolor="#08111F",
         font={"color": "white"},
-        height=350,
+        height=300,
         margin=dict(l=20, r=20, t=40, b=10)
     )
     st.plotly_chart(
@@ -205,10 +201,7 @@ with left_col:
         use_container_width=True
     )
 
-# ==========================================
 # RIGHT SIDE - THREE KPI CARDS
-# ==========================================
-
 with right_col:
     st.markdown("### Battery Performance Metrics")
     k1, k2, k3 = st.columns(3)
@@ -237,41 +230,6 @@ with right_col:
     )
 st.divider()
 
-# --- Top KPI Cards ---
-# c1, c2, c3, c4 = st.columns(4)
-# c1.metric("Predicted SoH", f"{pred_soh:.2f}%")
-# c2.metric("Estimated RUL", f"{pred_rul} cycles")
-# c3.metric("Health Status", status)
-# c4.metric(f"{selected_model} R²", f"{r2_val:.4f}")
-
-# st.divider()
-# st.subheader("📊 Battery Health Overview")
-# c1, c2, c3, c4 = st.columns(4)
-# with c1:
-#     st.metric(
-#         label="🔋 Predicted SoH",
-#         value=f"{pred_soh:.2f}%",
-#         help="Predicted State of Health of the battery"
-#     )
-# with c2:
-#     st.metric(
-#         label="⏳ Remaining Useful Life",
-#         value=f"{pred_rul} Cycles",
-#         help="Estimated remaining battery cycles"
-#     )
-# with c3:
-#     st.metric(
-#         label="⚡ Battery Status",
-#         value=status,
-#         help="Current battery health classification"
-#     )
-# with c4:
-#     st.metric(
-#         label="🎯 Model R² Score",
-#         value=f"{r2_val:.4f}",
-#         help="Model prediction accuracy indicator"
-#     )
-# st.divider()
 
 # --- Tabs ---
 tab1, tab2, tab3 = st.tabs([
@@ -279,28 +237,6 @@ tab1, tab2, tab3 = st.tabs([
     "📈 Model Benchmarking",
     "📂 Dataset Explorer"
 ])
-
-# with tab1:
-#     st.subheader("SoH Degradation Trajectory vs. EoL Threshold")
-#     fig, ax = plt.subplots(figsize=(9, 4))
-
-#     if selected_model != "LSTM (Time-Series)":
-#         ax.scatter(df["cycle"], df["soh"] * 100, alpha=0.45, s=18, label="NASA Dataset Cycles")
-#         ax.scatter([cycle_in], [pred_soh], color="red", s=100, zorder=5, label="Current Prediction")
-#         ax.set_xlabel("Cycle Number")
-#     else:
-#         ax.plot(actual_18 * 100, label="Actual SoH (Unseen B0018)", linewidth=2)
-#         ax.plot(preds_18 * 100, "--", label="LSTM Predicted SoH", linewidth=2)
-#         ax.set_xlabel("Test Cycle Index (B0018)")
-
-#     ax.axhline(y=eol_thresh, color="orange", linestyle="--", label=f"{eol_thresh:.0f}% EoL Threshold")
-#     ax.set_ylabel("State of Health (SoH %)")
-#     ax.legend()
-#     ax.grid(alpha=0.3)
-#     st.pyplot(fig)
-
-#     if selected_model == "LSTM (Time-Series)":
-#         st.info("LSTM takes the last 10 cycles of SoH as input to forecast the next cycle, trained on B0005, B0006, B0007 and tested on unseen B0018.")
 
 with tab1:
     st.subheader("Battery Degradation Analysis")
@@ -338,27 +274,6 @@ with tab1:
     if selected_model == "LSTM (Time-Series)":
         st.info("LSTM takes the last 10 cycles of SoH as input to forecast the next cycle, trained on B0005, B0006, B0007 and tested on unseen B0018.")
 
-# with tab2:
-#     st.subheader("Model Comparison (SoH Prediction)")
-#     bench_df = pd.DataFrame(metrics_soh).T.reset_index().rename(columns={"index": "Model"})
-#     st.dataframe(bench_df, use_container_width=True, hide_index=True)
-
-#     fig2, ax2 = plt.subplots(figsize=(8, 3.8))
-#     x = np.arange(len(bench_df["Model"]))
-#     width = 0.35
-#     ax2.bar(x - width/2, bench_df["MAE"], width, label="MAE")
-#     ax2.bar(x + width/2, bench_df["RMSE"], width, label="RMSE")
-#     ax2.set_xticks(x)
-#     ax2.set_xticklabels(bench_df["Model"], rotation=15)
-#     ax2.set_ylabel("Error (SoH)")
-#     ax2.set_title("MAE & RMSE Comparison (Lower is Better)")
-#     ax2.legend()
-#     ax2.grid(axis="y", alpha=0.3)
-#     st.pyplot(fig2)
-
-#     st.subheader("RUL Prediction Benchmark (Tabular Models)")
-#     rul_df = pd.DataFrame(metrics_rul).T.reset_index().rename(columns={"index": "Model"})
-#     st.dataframe(rul_df, use_container_width=True, hide_index=True)
 
 with tab2:
 
