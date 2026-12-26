@@ -324,10 +324,11 @@ with tab1:
     fig.patch.set_facecolor("#08111F")
 
     ax.tick_params(colors="white")
+    ax.set_xlabel("Battery Cycle Number", fontsize=12, fontweight="bold")
+    ax.set_ylabel("State of Health (SoH %)", fontsize=12, fontweight="bold")
     ax.xaxis.label.set_color("white")
     ax.yaxis.label.set_color("white")
     ax.title.set_color("white")
-    ax.xaxis.label("Cycle Count")
 
     ax.legend()
     ax.grid(alpha=0.2)
