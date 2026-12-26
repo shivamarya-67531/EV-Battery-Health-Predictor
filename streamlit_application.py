@@ -194,7 +194,7 @@ with left_col:
         paper_bgcolor="#08111F",
         font={"color": "white"},
         height=350,
-        margin=dict(l=20, r=20, t=40, b=10) # b =
+        margin=dict(l=20, r=20, t=40, b=10)
     )
     st.plotly_chart(
         fig_gauge,
